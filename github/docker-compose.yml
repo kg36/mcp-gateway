@@ -1,0 +1,13 @@
+services:
+  mcp-gateway:
+    image: ghcr.io/tbxark/mcp-proxy:latest
+    environment:
+      GITHUB_PERSONAL_ACCESS_TOKEN: ${GITHUB_PAT}
+      GITHUB_TOOLSETS: ${GITHUB_TOOLSETS:-repos,issues,pull_requests}
+    ports:
+      - "127.0.0.1:${HOST_PORT:-9090}:9090"
+    volumes:
+      - ./gateway-config.json:/config/config.json:ro
+      - ./bin/github-mcp-server:/opt/bin/github-mcp-server:ro
+    command: ["--config", "/config/config.json"]
+    restart: unless-stopped

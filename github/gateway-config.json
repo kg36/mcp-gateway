@@ -1,0 +1,19 @@
+{
+  "mcpProxy": {
+    "addr": ":9090",
+    "type": "streamable-http",
+    "name": "Local GitHub MCP Gateway",
+    "version": "0.1.0"
+  },
+  "mcpServers": {
+    "github": {
+      "command": "/opt/bin/github-mcp-server",
+      "args": [
+        "stdio"
+      ],
+      "options": {
+        "logEnabled": true
+      }
+    }
+  }
+}
